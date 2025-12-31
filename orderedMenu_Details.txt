@@ -1,0 +1,31 @@
+
+-------------------------- Ordered Menu Details ------------------------------
+
++-------------------------+------------+-------------+---------------------+
+| Menu Name               |  Menu ID   |  Price(Rs)  |  Total_Ordered_Qty  |
+|-------------------------+------------+-------------+---------------------|
+| Mutton biriyani         |     14     |     280     |          9          |
+| Ghee rice               |     9      |     80      |          9          |
+| Kadai paneer            |     20     |     150     |          5          |
+| Chappathi               |     15     |     30      |          5          |
+| Chicken biriyani        |     13     |     200     |          5          |
+| Chicken noodles         |     18     |     160     |          4          |
+| Egg biriyani            |     12     |     130     |          4          |
+| Gobi 65                 |     5      |     80      |          4          |
+| Honey chilli potato     |     4      |     100     |          4          |
+| Gulab jamun             |     37     |     80      |          3          |
+| Red-velvet cake slice   |     34     |     50      |          3          |
+| Porotta                 |     16     |     50      |          3          |
+| Jeera rice              |     10     |     70      |          3          |
+| Chicken lollipop        |     7      |     110     |          3          |
+| Chicken 65              |     6      |     120     |          3          |
+| Chilli chicken          |     39     |     130     |          2          |
+| Black forest cake slice |     35     |     60      |          2          |
+| Lemon juice             |     30     |     40      |          2          |
+| Chicken curry           |     22     |     180     |          2          |
+| Sweet corn soup         |     1      |     60      |          2          |
+| Carrot halwa            |     36     |     80      |          1          |
+| Strawberry milkshake    |     29     |     120     |          1          |
+| Dal tadka               |     19     |     100     |          1          |
+| Veg noodles             |     17     |     120     |          1          |
++-------------------------+------------+-------------+---------------------+

@@ -1,0 +1,201 @@
+
+ Mini Project
+----------------
+
+ Topic : Restaurant Menu Management System
+
+
+
+ Database Schema
+------------------
+
+ Users Table [ user_id , user_name , password , role ]
+--------------
+
+ cursor.execute('''CREATE TABLE IF NOT EXISTS Users(
+ 			   user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ 			   user_name TEXT UNIQUE NOT NULL,
+ 			   password TEXT NOT NULL,
+ 			   role TEXT NOT NULL)''')
+
+
+
+
+ Categories Table  [ category_id , category_name ]
+---------------------
+
+ cursor.execute('''CREATE TABLE IF NOT EXISTS Categories(
+ 			   category_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ 			   category_name TEXT UNIQUE NOT NULL)''')
+
+
+
+
+ SubCategories Table [ subcategory_id , subcategory_name , maincategory_id ]
+----------------------
+
+ cursor.execute('''CREATE TABLE IF NOT EXISTS SubCategories(
+ 			   subcategory_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ 			   subcategory_name TEXT UNIQUE NOT NULL,
+ 			   maincategory_id INTEGER,
+ 			   FOREIGN KEY(maincategory_id) REFERENCES Categories(category_id))''')
+
+
+
+
+ MenuDetails Table [ menu_id , menu_name , price , stock_available , is_special , category_id ,user_id ]
+---------------------
+
+ cursor.execute('''CREATE TABLE IF NOT EXISTS MenuDetails(
+ 			   menu_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ 			   menu_name TEXT UNIQUE NOT NULL,
+ 			   price INTEGER NOT NULL,
+ 			   stock_available INTEGER NOT NULL DEFAULT 5,
+ 			   is_special BOOL DEFAULT 0,
+ 			   category_id INTEGER,
+ 			   user_id INTEGER,
+ 			   FOREIGN KEY(category_id) REFERENCES SubCategories(subcategory_id),
+ 			   FOREIGN KEY(user_id) REFERENCES Users(user_id))''')
+
+
+
+
+
+ OrderDetails Table [ order_id , order_date , order_amount , order_status , customer_id ]
+---------------------
+
+ cursor.execute('''CREATE TABLE IF NOT EXISTS OrderDetails(
+ 			   order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ 			   order_date TEXT DEFAULT CURRENT_TIMESTAMP ,
+ 			   order_amount INTEGER,
+ 			   order_status INTEGER DEFAULT 0,
+ 			   customer_id INTEGER,
+  			   FOREIGN KEY(customer_id) REFERENCES Users(user_id) )''')
+
+
+
+
+
+ OrderItems Table [ orde_items_id , item_id , item_qty , order_id ]
+-------------------
+
+
+ cursor.execute('''CREATE TABLE IF NOT EXISTS OrderItems(
+ 			   order_items_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ 			   item_id INTEGER ,
+ 			   item_qty INTEGER NOT NULL DEFAULT 1,
+ 			   order_id INTEGER,
+ 			   FOREIGN KEY(item_id) REFERENCES MenuDetails(menu_id),
+ 			   FOREIGN KEY(order_id) REFERENCES OrderDetails(order_id))''')
+
+
+
+------------------------------------------------------------------------------------------------------
+
+ Adding admin username and password externally ,
+----------------------------------------------
+
+  cursor.execute('''INSERT INTO Users(user_name,password,role) VALUES('manager2025','resManager1#','admin')''')
+
+  cursor.execute('''INSERT INTO Users(user_name,password,role) VALUES('headChef2025','resheadChef2#','admin')''')
+  conn.commit()
+
+------------------------------------------------------------------------------------------------------
+
+ Added Categories table details externally [ Veg / Non-Veg / Beverage / Dessert]
+ ------------------------------------------------------------------------------
+
+  cursor.execute('''INSERT INTO Categories(category_name) VALUES('Veg')''')
+  conn.commit()
+
+  cursor.execute('''INSERT INTO Categories(category_name) VALUES('Non-Veg')''')
+  conn.commit()
+
+  cursor.execute('''INSERT INTO Categories(category_name) VALUES('Beverage')''')
+  conn.commit()
+
+  cursor.execute('''INSERT INTO Categories(category_name) VALUES('Dessert')''')
+  conn.commit()
+
+-------------------------------------------------------------------------------------------------------
+
+WorkFlow
+---------
+
+  Built in Modules Used : sqlite3 , re , tabulate
+
+  Custom Modules Used : admin_operations , customer_operations
+
+  Programming Paradigm - Object Oriented Programming [focusing on objects with data and methods]
+
+  Classes Defined :
+  -----------------
+
+  1) User ---- 1a) Constructor method where username,password and role assigned to instance variable.
+	       1b) check_user_existed() ---- Method to check whether a username already existed or not.
+	       1c) register() ---- Method is used to register a new customer. [ Admin already registered externally ]
+	       1d) login() ---- Method which allows both Admin and Customer can login and proceed with their specific role operations.
+
+
+  2) Admin_Operations ------ 2a) adminOperations(userId) ---- Method which allows admin to access different area of operations.
+
+
+
+  3) CategoryRelated ----- 3a) categoryRelated_operations(userId) ---- Method displays all category related operations.
+			   3b) display_mainCategories() ---- Method to display Categories. [ Veg / Non-Veg / Beverage / Dessert]
+			   3c) add_subCategory(name,main_cat) ---- Method to add sub category. [ soup , starter ]
+			   3d) display_subCategories()  ---- Method to display sub categories.
+			   3e) delete_subCategory(subCat_id) ---- Method to delete sub category with specific id.
+
+
+			   
+  4) MenuRelated ----- 4a) menuRelated_operations(userId) ---- Method displays all category related operations.
+		       4b) identify_my_role(userId) ---- Method to identify role of a user. [ admin / customer ]
+		       4c) add_newDish_Menu(menu_name,menu_price,sub_catId,userId) ---- Method to add new menu item.
+		       4d) display_full_menuDetails(role)  ----  Method to display all dishes details.
+		       4e) display_menuDishes_CategoryWise(cat_id,role) ---- Method to display menu dishes based on category.[veg/non-veg/beverage/dessert]
+		       4f) display_special_menuDishes(role) ---- Method to display special dishes
+		       4g) display_outOfStock_menuDishes() ---- Method to display menu details those are out of stock.
+		       4h) update_menuPrice(menu_id,new_price) ---- Method used to update price.
+		       4i) update_menuSpecial(menu_id) ---- Method used to make a dish special.
+		       4j) update_menuNotSpecial(menu_id) ---- Method used to reset a special dish back to normal.
+		       4k) update_menuStock_available(menu_id,new_stock) ---- Method to update stock availability.
+		       4l) delete_menuDetails(menu_id) ----- Method used to delete a dish from the menu.
+		       4m) display_subCat_options(mainCatId) ----- Method used to display sub categories available for a specific main category.
+
+
+
+
+  5) OrderRelated ----- 5a) orderRelated_operations(userId) ----- Method used to display all order related operations that admin can perform.
+			5b) display_completedOrderDetails() ----- Method used to display all completed order details.
+			5c) display_cancelledOrderDetails() ----- Method used to display cancelled order details.
+			5d) display_orderedMenuDetails()    ----- Method used to display ordered menu details.
+
+
+
+
+  6) Customer_Operations ------ 6a) customerOperations(userId)   -----  Method used to access all customer operations.
+				6b) customer_ready_toOrder(userId) ---- Method used to generate an order id.
+				6c) customer_place_order(userId,orderId) ---- Method used to place an order.
+				6d) get_stockAvailable(itemId)  ---- Method used to get the available stock details from MenuDetails table.
+				6e) updateStock_after_orderConfirmation(orderItems,userId,orderId) ---- Method used to update stock after order confirmation.
+				6f) generate_invoice(orderItems,total,orderId,userId) ----- Method used to generate invoice after order confirmation.
+				6g) print_invoice() ---- Method used to print invoice.
+				6h) order_confirmation(userId) ---- Method used to confirm order.[ set order_status=1 ]
+				6i) order_cancellation(userId) ---- Method used to update order_status=2 [cancelled]
+				6j) updateOrder_amount_afterOrderCancellation(userId,orderId) ---- Method to update order_amount to 0 after order cancellation.
+				6k) deleteItems_CancelledOrder(orderId) ---- Method used to delete item details of the cancelled order.
+
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+	The program starts with calling main function where we can register or login.Then the workflow continue with respected class methods.
+
+
+
+
+
+
